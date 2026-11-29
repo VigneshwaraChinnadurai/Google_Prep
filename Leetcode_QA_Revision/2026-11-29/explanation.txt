@@ -1,0 +1,21 @@
+Date: 2026-11-29
+Title: Process Restricted Friend Requests
+URL: https://leetcode.com/problems/process-restricted-friend-requests/
+
+LLM Explanation:
+Use union-find to track friend components. For each request (u, v), find the two roots. If they are the same, the people are already connected and the request succeeds. Otherwise, a merge is safe only if no restriction (x, y) has its two endpoints in exactly these two components, that is, find(x) and find(y) equal the pair of roots in either order. If no restriction conflicts, merge the two components. Record the result either way.
+
+Checking every restriction for each request is enough at this scale. A request-time check also covers indirect friendships, since merging only joins whole components and a restriction violation would mean its endpoints land in one component.
+
+Time complexity: O(requests * restrictions * alpha(n)), at most about 10^6 find operations for the given limits. Space complexity: O(n).
+
+Edge cases:
+- Two people already in the same component succeed, as the note in the statement requires.
+- No restrictions means every request succeeds.
+- A request that directly matches a restriction fails, since the two roots equal the restriction's roots.
+- Failed requests do not change the union-find state.
+
+LLM Testcase Validation:
+Test 1: n=3, restrictions=[[0,1]], requests=[[0,2],[2,1]]. Request (0,2): the roots differ, and the restriction (0,1) has roots 0 and 1, which do not match the pair {0,2}, so it succeeds and 0 and 2 merge. Request (2,1): the component {0,2} and component {1} match the restriction (0,1), so it fails. Output [true,false]. Expected [true,false]. PASS
+Test 2: n=3, restrictions=[[0,1]], requests=[[1,2],[0,2]]. Request (1,2): the restriction roots are 0 and 1, and the pair is {1,2}, so there is no conflict and 1 and 2 merge. Request (0,2): the component {0} and the component {1,2} match the restriction (0,1), so it fails. Output [true,false]. Expected [true,false]. PASS
+Test 3: n=5, restrictions=[[0,1],[1,2],[2,3]], requests=[[0,4],[1,2],[3,1],[3,4]]. Request (0,4): the pair {0,4} conflicts with no restriction, so merge into {0,4}. Request (1,2): this matches the restriction (1,2) directly, so it fails. Request (3,1): the pair {3},{1} is not restricted, since the restrictions are (0,1), (1,2), (2,3), so merge into {1,3}. Request (3,4): the component {1,3} and the component {0,4} match the restriction (0,1), so it fails. Output [true,false,true,false]. Expected [true,false,true,false]. PASS
