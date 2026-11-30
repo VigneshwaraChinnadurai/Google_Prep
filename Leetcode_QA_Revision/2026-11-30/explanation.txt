@@ -1,0 +1,24 @@
+Date: 2026-11-30
+Title: Apply Discount Every n Orders
+URL: https://leetcode.com/problems/apply-discount-every-n-orders/
+
+LLM Explanation:
+Store the product prices in a dictionary for O(1) lookup and keep a running count of customers. Each getBill call increments the counter, sums price * amount over the purchased items, and applies the discount when the counter is a multiple of n. The discounted total is computed as total * (100 - discount) / 100, and non-discounted totals are returned as floats.
+
+Time complexity: O(k) per getBill call, where k is the number of distinct products in the bill (at most 200). Space complexity: O(m) for the price map, where m is the number of products.
+
+Edge cases:
+- discount = 0 leaves every bill unchanged, and discount = 100 makes every nth bill 0.0.
+- n = 1 discounts every customer.
+- The counter increments on every call, including discounted ones, so the nth, 2nth, ... customers are discounted.
+- Totals are at most about 2*10^8, so there are no precision or overflow concerns.
+
+LLM Testcase Validation:
+Cashier(3, 50, ...) with prices {1:100, 2:200, 3:300, 4:400, 5:300, 6:200, 7:100}.
+Customer 1: [1,2],[1,2] gives 100 + 400 = 500, count=1, no discount. Output 500.0. Expected 500.0. PASS
+Customer 2: [3,7],[10,10] gives 3000 + 1000 = 4000, count=2, no discount. Output 4000.0. Expected 4000.0. PASS
+Customer 3: all seven products once gives 1600, count=3, 3 % 3 == 0, so 1600 * 50 / 100 = 800.0. Expected 800.0. PASS
+Customer 4: [4],[10] gives 4000, count=4, no discount. Output 4000.0. Expected 4000.0. PASS
+Customer 5: [7,3],[10,10] gives 1000 + 3000 = 4000, count=5, no discount. Output 4000.0. Expected 4000.0. PASS
+Customer 6: subtotal is 1000 + 3000 + 3000 + 900 + 1800 + 3600 + 1400 = 14700, count=6, discounted to 7350.0. Expected 7350.0. PASS
+Customer 7: [2,3,5],[5,3,2] gives 1000 + 900 + 600 = 2500, count=7, no discount. Output 2500.0. Expected 2500.0. PASS
