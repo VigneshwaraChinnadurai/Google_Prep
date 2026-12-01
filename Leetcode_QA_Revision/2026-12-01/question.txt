@@ -1,0 +1,33 @@
+Date: 2026-12-01
+Question ID: 1201
+Title: Ugly Number III
+Difficulty: Medium
+Tags: Math, Binary Search, Combinatorics, Number Theory, Least Common Multiple, Euclidean Algorithm, Greatest Common Divisor, Inclusion-Exclusion Principle
+URL: https://leetcode.com/problems/ugly-number-iii/
+
+Question:
+An ugly number is a positive integer that is divisible by a , b , or c . Given four integers n , a , b , and c , return the n th ugly number . Example 1: Input: n = 3, a = 2, b = 3, c = 5 Output: 4 Explanation: The ugly numbers are 2, 3, 4, 5, 6, 8, 9, 10... The 3 rd is 4. Example 2: Input: n = 4, a = 2, b = 3, c = 4 Output: 6 Explanation: The ugly numbers are 2, 3, 4, 6, 8, 9, 10, 12... The 4 th is 6. Example 3: Input: n = 5, a = 2, b = 11, c = 13 Output: 10 Explanation: The ugly numbers are 2, 4, 6, 8, 10, 11, 12, 13... The 5 th is 10. Constraints: 1 &lt;= n, a, b, c &lt;= 10 9 1 &lt;= a * b * c &lt;= 10 18 It is guaranteed that the result will be in range [1, 2 * 10 9 ] .
+
+Starter Code (Python3):
+class Solution:
+    def nthUglyNumber(self, n: int, a: int, b: int, c: int) -> int:
+        
+
+Testcases:
+3
+2
+3
+5
+4
+2
+3
+4
+5
+2
+11
+13
+
+Expected Output / Validation:
+n=3, a=2, b=3, c=5: lcms are ab=6, ac=10, bc=15, abc=30. count(4) = 2 + 1 + 0 - 0 - 0 - 0 + 0 = 3 >= 3, and count(3) = 1 + 1 + 0 = 2 < 3. The smallest x with count >= 3 is 4. Expected 4. PASS
+n=4, a=2, b=3, c=4: lcms are ab=6, ac=4, bc=12, abc=12. count(6) = 3 + 2 + 1 - 1 - 1 - 0 + 0 = 4 >= 4, and count(5) = 2 + 1 + 1 - 0 - 1 - 0 + 0 = 3 < 4. The smallest x is 6. Expected 6. PASS
+n=5, a=2, b=11, c=13: lcms are ab=22, ac=26, bc=143, abc=286. count(10) = 5 + 0 + 0 = 5 >= 5, and count(9) = 4 < 5. The smallest x is 10. Expected 10. PASS
