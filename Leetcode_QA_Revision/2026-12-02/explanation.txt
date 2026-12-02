@@ -1,0 +1,21 @@
+Date: 2026-12-02
+Title: Smallest String With Swaps
+URL: https://leetcode.com/problems/smallest-string-with-swaps/
+
+LLM Explanation:
+Swaps along pairs let characters move freely within each connected component of the index graph, since any permutation of a connected set can be built from adjacent-pair swaps. So the smallest string is obtained by sorting the characters of each component and writing them back into that component's positions in ascending index order.
+
+Use union-find to build the components, group indices by root (indices are collected in increasing order because we scan i from 0 to n-1), sort each group's characters, and assign them to the sorted indices.
+
+Time complexity: O((n + m) * alpha(n) + n log n), where m is the number of pairs. Space complexity: O(n).
+
+Edge cases:
+- No pairs returns s unchanged.
+- Duplicate pairs and pairs with a == b are harmless.
+- Isolated indices form singleton components and keep their characters.
+- A single large component reduces to sorting the whole string.
+
+LLM Testcase Validation:
+Test 1: s="dcab", pairs=[[0,3],[1,2]]. Components are {0,3} and {1,2}. Component {0,3} holds 'd','b', sorted to 'b','d', so positions 0 and 3 get 'b' and 'd'. Component {1,2} holds 'c','a', sorted to 'a','c', so positions 1 and 2 get 'a' and 'c'. Result "bacd". Expected "bacd". PASS
+Test 2: s="dcab", pairs=[[0,3],[1,2],[0,2]]. All four indices join into one component. The characters sorted are a,b,c,d, placed at positions 0..3. Result "abcd". Expected "abcd". PASS
+Test 3: s="cba", pairs=[[0,1],[1,2]]. All three indices are connected. Sorted characters a,b,c go to positions 0,1,2. Result "abc". Expected "abc". PASS
