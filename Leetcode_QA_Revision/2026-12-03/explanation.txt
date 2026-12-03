@@ -1,0 +1,25 @@
+Date: 2026-12-03
+Title: Sort Items by Groups Respecting Dependencies
+URL: https://leetcode.com/problems/sort-items-by-groups-respecting-dependencies/
+
+LLM Explanation:
+Two orderings must hold at once: items must respect beforeItems, and items of the same group must be contiguous. Handle this with two topological sorts.
+
+Step 1: give every group-less item its own new group id, so every item belongs to exactly one group.
+Step 2: build the item graph from beforeItems, and a group graph with an edge from grp[b] to grp[i] for every dependency b -> i where the groups differ.
+Step 3: topologically sort the items and the groups. If either sort fails to include every node, a cycle exists, so return [].
+Step 4: walk the item order and bucket items by group, which keeps each group's internal order consistent with the item dependencies. Then output the buckets following the group order.
+
+This works because the item order fixes the order inside each group, and the group order fixes the order between groups, so every dependency b -> i is satisfied either inside a bucket or by the group order.
+
+Time complexity: O(n + E + m) where E is the total length of beforeItems. Space complexity: O(n + E + m).
+
+Edge cases:
+- Items with no group are isolated singleton groups.
+- Groups with no items appear in the group order but contribute nothing.
+- A dependency cycle among items or among groups returns [].
+- Dependencies between items in the same group do not add group edges, which avoids false self-cycles.
+
+LLM Testcase Validation:
+Test 1: n=8, m=2, group=[-1,-1,1,0,0,1,0,-1]. The group-less items 0, 1, 7 get new group ids 2, 3, 4. Item dependencies are 6->1, 5->2, 6->3, 3->4, 6->4. Cross-group edges give group 0 -> group 3 (6->1), group 0 -> group 0 (skipped, same group), and group 1 -> group 1 (5->2, skipped). The item topological order is acyclic, and the group graph is acyclic. Within group 0 the item order places 6 before 3 before 4, and item 1 (group 3) comes after group 0. A valid output is a permutation of all 8 items with the group blocks contiguous, with 6 before 3 and 4, 3 before 4, 6 before 1, and 5 before 2. This meets the rules. Output is a valid answer (any valid answer is accepted). PASS
+Test 2: the extra dependency 4->6, together with 6->3 and 3->4, forms the cycle 6->3->4->6 among items 3, 4, 6. The item topological sort cannot place all 8 items, so it returns None and we return []. Expected []. PASS
