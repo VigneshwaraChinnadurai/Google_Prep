@@ -1,0 +1,18 @@
+Date: 2026-12-04
+Title: First Matching Character From Both Ends
+URL: https://leetcode.com/problems/first-matching-character-from-both-ends/
+
+LLM Explanation:
+Scan indices from 0 upward and compare s[i] with its mirror s[n - i - 1]. The first index where they are equal is the smallest valid one, so return it immediately. If the loop ends with no match, return -1. For odd n, the middle index mirrors itself, so it always matches. That means any odd-length string returns at most (n - 1) // 2.
+
+Time complexity: O(n). Space complexity: O(1).
+
+Edge cases:
+- n=1 returns 0, since the only index mirrors itself.
+- Odd-length strings always return a valid index, because the middle character matches itself.
+- Even-length strings with no mirrored pair of equal characters return -1.
+
+LLM Testcase Validation:
+"abcacbd": n=7. i=0 compares 'a' and 'd', no match. i=1 compares 'b' and 'b', match, so return 1. Expected 1. PASS
+"abc": n=3. i=0 compares 'a' and 'c', no match. i=1 compares 'b' with itself, match, so return 1. Expected 1. PASS
+"abcdab": n=6. The comparisons are a-b, b-a, c-d, d-c, a-b, b-a, and none match, so return -1. Expected -1. PASS
