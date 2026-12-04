@@ -1,0 +1,24 @@
+Date: 2026-12-04
+Question ID: 3884
+Title: First Matching Character From Both Ends
+Difficulty: Easy
+Tags: Two Pointers, String
+URL: https://leetcode.com/problems/first-matching-character-from-both-ends/
+
+Question:
+You are given a string s of length n consisting of lowercase English letters. Return the smallest index i such that s[i] == s[n - i - 1] . If no such index exists, return -1. Example 1: Input: s = &quot;abcacbd&quot; Output: 1 Explanation: At index i = 1 , s[1] and s[5] are both &#39;b&#39; . No smaller index satisfies the condition, so the answer is 1. Example 2: Input: s = &quot;abc&quot; Output: 1 Explanation: ​​​​​​​At index i = 1 , the two compared positions coincide, so both characters are &#39;b&#39; . No smaller index satisfies the condition, so the answer is 1. Example 3: Input: s = &quot;abcdab&quot; Output: -1 Explanation: ​​​​​​​For every index i , the characters at positions i and n - i - 1 are different. Therefore, no valid index exists, so the answer is -1. Constraints: 1 &lt;= n == s.length &lt;= 100 s consists of lowercase English letters.
+
+Starter Code (Python3):
+class Solution:
+    def firstMatchingIndex(self, s: str) -> int:
+        
+
+Testcases:
+"abcacbd"
+"abc"
+"abcdab"
+
+Expected Output / Validation:
+"abcacbd": n=7. i=0 compares 'a' and 'd', no match. i=1 compares 'b' and 'b', match, so return 1. Expected 1. PASS
+"abc": n=3. i=0 compares 'a' and 'c', no match. i=1 compares 'b' with itself, match, so return 1. Expected 1. PASS
+"abcdab": n=6. The comparisons are a-b, b-a, c-d, d-c, a-b, b-a, and none match, so return -1. Expected -1. PASS
