@@ -19,10 +19,10 @@ Testcases:
 "zadb"
 
 Expected Output / Validation:
-Test Case 1: Input: "abc" Output: "c" Explanation: Remove "ab", leaving "c". Status: PASS
+Test Case 1: Input: "abc" Output: "c" Expected: "c" Status: PASS
 
-Test Case 2: Input: "adcb" Output: "" Explanation: Remove "dc", then remove "ab". Status: PASS
+Test Case 2: Input: "adcb" Output: "" Expected: "" Status: PASS
 
-Test Case 3: Input: "zadb" Output: "db" Explanation: Remove "za", leaving "db". Status: PASS
+Test Case 3: Input: "zadb" Output: "db" Expected: "db" Status: PASS
 
-All provided test cases pass.
+All 3 provided test cases pass.
