@@ -3,57 +3,53 @@ Title: Resulting String After Adjacent Removals
 URL: https://leetcode.com/problems/resulting-string-after-adjacent-removals/
 
 LLM Explanation:
-### Approach: StackUse a stack to simulate the adjacent removal operations efficiently.
+### Approach: Greedy Stack SimulationUse a stack to efficiently simulate adjacent character removals.
 
-1. Iterate through each character in the string.
+For each character:
 
-
-2. If the stack is not empty, compare the current character with the top character.
-
-
-3. Two characters are consecutive in the circular alphabet if their ASCII difference is either:
-
-1 (e.g., 'a' and 'b')
-
-25 (e.g., 'a' and 'z')
+1. If the stack is empty, push the character.
 
 
-
-4. If they are consecutive, pop the stack's top character and skip the current character.
-
-
-5. Otherwise, push the current character onto the stack.
+2. Otherwise, compare it with the top character.
 
 
-6. Return the remaining characters by joining the stack.
+3. Calculate the absolute difference between their ASCII values.
 
 
+4. If the difference is 1 or 25, the characters are consecutive in the circular alphabet. Remove the stack's top character and skip the current character.
+
+
+5. Otherwise, push the current character.
+
+
+
+The stack automatically handles newly adjacent characters after removals.
 
 Complexity Analysis
 
-Time Complexity: O(n), where n is the length of the string. Each character is pushed and popped at most once.
+Time Complexity: O(n) — Each character is pushed and popped at most once.
 
-Space Complexity: O(n), for the stack in the worst case.
+Space Complexity: O(n) — The stack can contain up to n characters.
 
 
 Edge Cases
 
-Single-character string: Returns the original character.
+Single character: Returns the original character.
 
-Empty resulting string: All characters are removed.
+All characters removed: Returns an empty string.
 
-Circular alphabet: Correctly handles both 'a' and 'z'.
+Circular adjacency: Correctly handles a and z.
 
-No removable adjacent pairs: Returns the original string.
+No removable pairs: Returns the original string.
 
 
-The stack efficiently handles newly adjacent characters created after removals, maintaining the required leftmost-removal result.
+The algorithm satisfies the constraints for strings of length up to 10^5.
 
 LLM Testcase Validation:
-Test Case 1: Input: "abc" Output: "c" Explanation: Remove "ab", leaving "c". Status: PASS
+Test Case 1: Input: "abc" Output: "c" Expected: "c" Status: PASS
 
-Test Case 2: Input: "adcb" Output: "" Explanation: Remove "dc", then remove "ab". Status: PASS
+Test Case 2: Input: "adcb" Output: "" Expected: "" Status: PASS
 
-Test Case 3: Input: "zadb" Output: "db" Explanation: Remove "za", leaving "db". Status: PASS
+Test Case 3: Input: "zadb" Output: "db" Expected: "db" Status: PASS
 
-All provided test cases pass.
+All 3 provided test cases pass.
