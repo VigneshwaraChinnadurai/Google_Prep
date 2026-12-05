@@ -1,0 +1,28 @@
+Date: 2026-12-05
+Question ID: 3561
+Title: Resulting String After Adjacent Removals
+Difficulty: Medium
+Tags: String, Stack, Simulation
+URL: https://leetcode.com/problems/resulting-string-after-adjacent-removals/
+
+Question:
+You are given a string s consisting of lowercase English letters. You must repeatedly perform the following operation while the string s has at least two consecutive characters: Remove the leftmost pair of adjacent characters in the string that are consecutive in the alphabet, in either order (e.g., &#39;a&#39; and &#39;b&#39; , or &#39;b&#39; and &#39;a&#39; ). Shift the remaining characters to the left to fill the gap. Return the resulting string after no more operations can be performed. Note: Consider the alphabet as circular, thus &#39;a&#39; and &#39;z&#39; are consecutive. Example 1: Input: s = &quot;abc&quot; Output: &quot;c&quot; Explanation: Remove &quot;ab&quot; from the string, leaving &quot;c&quot; as the remaining string. No further operations are possible. Thus, the resulting string after all possible removals is &quot;c&quot; . Example 2: Input: s = &quot;adcb&quot; Output: &quot;&quot; Explanation: Remove &quot;dc&quot; from the string, leaving &quot;ab&quot; as the remaining string. Remove &quot;ab&quot; from the string, leaving &quot;&quot; as the remaining string. No further operations are possible. Thus, the resulting string after all possible removals is &quot;&quot; . Example 3: Input: s = &quot;zadb&quot; Output: &quot;db&quot; Explanation: Remove &quot;za&quot; from the string, leaving &quot;db&quot; as the remaining string. No further operations are possible. Thus, the resulting string after all possible removals is &quot;db&quot; . Constraints: 1 &lt;= s.length &lt;= 10 5 s consists only of lowercase English letters.
+
+Starter Code (Python3):
+class Solution:
+    def resultingString(self, s: str) -> str:
+        
+
+Testcases:
+"abc"
+"adcb"
+"zadb"
+
+Expected Output / Validation:
+Test Case 1: Input: "abc" Output: "c" Explanation: Remove "ab", leaving "c". Status: PASS
+
+Test Case 2: Input: "adcb" Output: "" Explanation: Remove "dc", then remove "ab". Status: PASS
+
+Test Case 3: Input: "zadb" Output: "db" Explanation: Remove "za", leaving "db". Status: PASS
+
+All provided test cases pass.
