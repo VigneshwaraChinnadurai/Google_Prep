@@ -1,0 +1,31 @@
+Date: 2026-12-07
+Title: Minimum Number of Food Buckets to Feed the Hamsters
+URL: https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/
+
+LLM Explanation:
+Approach:
+ * Greedy Strategy: We iterate through the string and handle each hamster ('H') one by one.
+ * Preference for Placement: When we encounter an unfed hamster, we greedily prefer placing a food bucket to its right (at i + 1) because a bucket on the right can potentially feed both the current hamster and a subsequent hamster. If the right spot is unavailable (occupied or out of bounds), we fall back to placing a bucket on its left (at i - 1).
+ * Validation: If neither side is available for placing a bucket and the hamster is not already fed by a neighboring bucket ('B'), it's impossible to feed all hamsters, so we return -1.
+Complexity:
+ * Time Complexity: O(N), where N is the length of the string, since we traverse the string linearly.
+ * Space Complexity: O(N) to convert the string to a mutable list for marking placed buckets.
+Edge Cases:
+ * A single hamster H -> requires 1 bucket (e.g., H. -> place at index 1, but wait, length 1 means H, no empty space, so impossible -> returns -1).
+ * Hamsters surrounded by occupied spaces or blocked clusters like HHH which cannot be fed.
+
+LLM Testcase Validation:
+Testcase 1: hamsters = "H..H"
+ * i = 0 ('H'): right is '.', place bucket at index 1 -> h becomes "H.BH", ans = 1
+ * i = 3 ('H'): left is 'H' (not 'B'), right is out of bounds, left is '.' (index 2), place bucket at index 2 -> h becomes "H.BB", ans = 2
+ * Result: 2 (Matches expected output)
+Testcase 2: hamsters = ".H.H."
+ * i = 1 ('H'): right is '.', place bucket at index 2 -> h becomes ".HBH.", ans = 1
+ * i = 3 ('H'): left is 'H' (at index 2, which is 'B' now? Wait, h[2] is 'B', so left[2] is 'B'). Let's trace carefully:
+   * i = 1 ('H'): left[0] is '.', right[2] is '.'. We place bucket at index 2. h[2] = 'B'. ans = 1.
+   * i = 3 ('H'): left[2] is 'B'. Condition i > 0 and h[i - 1] == 'B' triggers -> continue. ans = 1.
+ * Result: 1 (Matches expected output)
+Testcase 3: hamsters = ".HHH."
+ * i = 1 ('H'): right is 'H' (not '.'), left is '.' (index 0). Place bucket at index 0. h[0] = 'B', ans = 1.
+ * i = 2 ('H'): left[1] is 'H' (not 'B'). right[3] is 'H' (not '.'). left[1] is 'H' (not '.'). Cannot place bucket anywhere for this hamster. Returns -1.
+ * Result: -1 (Matches expected output)
