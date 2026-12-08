@@ -1,0 +1,21 @@
+Date: 2026-12-08
+Title: Minimum Average Difference
+URL: https://leetcode.com/problems/minimum-average-difference/
+
+LLM Explanation:
+Approach:
+We compute the total sum of nums once and maintain a running prefix sum left_sum while iterating through index i from 0 to n - 1.
+ * Left average is left_sum // (i + 1).
+ * Right average is (total_sum - left_sum) // (n - i - 1) when n - i - 1 is greater than 0, and 0 when i == n - 1 (no elements remain on the right).
+ * We track the smallest absolute difference min_diff and update best_idx only when diff < min_diff (strictly less), ensuring ties automatically keep the smallest index.
+Complexity:
+ * Time Complexity: O(n) to compute total_sum and perform a single pass over nums.
+ * Space Complexity: O(1) auxiliary space using only scalar variables.
+Edge Cases:
+ * Single-element arrays such as [0] where remaining elements count is 0, avoiding division by zero by setting right_avg to 0.
+ * Multiple indices producing the same minimum average difference (such as indices 1 and 2 having difference 2 in Example 1), preserving the earlier index via strict inequality.
+ * Large sums up to 10^10 (n = 10^5, nums[i] = 10^5), handled natively by Python arbitrary-precision integers without overflow.
+
+LLM Testcase Validation:
+Testcase 1: nums = [2,5,3,9,5,3] -> total_sum = 27. Index diffs are 3, 2, 2, 0, 1, 4. Minimum difference is 0 at index 3 -> Output: 3 (Matches expected output).
+Testcase 2: nums = [0] -> total_sum = 0. Index 0 has left_avg = 0 and right_avg = 0, diff = 0 -> Output: 0 (Matches expected output).
