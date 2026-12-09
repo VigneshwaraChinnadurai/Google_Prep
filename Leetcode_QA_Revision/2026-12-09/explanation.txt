@@ -1,0 +1,11 @@
+Date: 2026-12-09
+Title: Match Substring After Replacement
+URL: https://leetcode.com/problems/match-substring-after-replacement/
+
+LLM Explanation:
+We build a set of allowed (old, new) replacement pairs. Then for every possible starting position in s, we check if sub can align there: each character of sub must either already equal the corresponding character in s, or the pair (sub char, s char) must be in the allowed set. If any window fully matches, return true; otherwise false. Complexity: O(n*m + k) time where k = len(mappings), O(k) space. Handles edge cases like sub length equal to s length, no mappings, and identity matches.
+
+LLM Testcase Validation:
+Testcase 1: s="fool3e7bar", sub="leet", mappings=[["e","3"],["t","7"],["t","8"]] -> Expected true, Got true.
+Testcase 2: s="fooleetbar", sub="f00l", mappings=[["o","0"]] -> Expected false, Got false.
+Testcase 3: s="Fool33tbaR", sub="leetd", mappings=[["e","3"],["t","7"],["t","8"],["d","b"],["p","b"]] -> Expected true, Got true.
