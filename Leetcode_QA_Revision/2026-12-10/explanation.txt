@@ -1,0 +1,10 @@
+Date: 2026-12-10
+Title: Replace Elements in an Array
+URL: https://leetcode.com/problems/replace-elements-in-an-array/
+
+LLM Explanation:
+We maintain a hash map from value to its current index in nums. For each operation (old, new), we look up the index of old, replace nums[idx] with new, and update the map by removing old and inserting new at that index. This gives O(n + m) time and O(n) space, where n = len(nums), m = len(operations). Edge cases handled: chains of replacements (new value later becomes an old value), and replacements that reuse earlier values, since the map always reflects the current array state.
+
+LLM Testcase Validation:
+Testcase 1: nums=[1,2,4,6], operations=[[1,3],[4,7],[6,1]] -> Expected [3,2,7,1], Got [3,2,7,1].
+Testcase 2: nums=[1,2], operations=[[1,3],[2,1],[3,2]] -> Expected [2,1], Got [2,1].
