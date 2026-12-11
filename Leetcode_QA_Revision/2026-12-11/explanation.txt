@@ -1,0 +1,10 @@
+Date: 2026-12-11
+Title: Subsequence After One Replacement
+URL: https://leetcode.com/problems/subsequence-after-one-replacement/
+
+LLM Explanation:
+We precompute prefix[i] = max chars of s[0:i] matchable greedily in t, and suffix[i] = max chars of s[i:n] matchable greedily from the end of t. If s is already a subsequence, return true. Otherwise, for each position i, if prefix[i] + suffix[i+1] >= n-1, then replacing s[i] leaves the other n-1 chars matchable; we just need one spare character in t between the left and right matched regions, checked via prefix[i] + suffix[i+1] < m. Complexity: O(n + m) time, O(n) space. Edge cases: s longer than t (false), already a subsequence (true), n=1 (always true if m>=1).
+
+LLM Testcase Validation:
+Testcase 1: s="cat", t="chat" -> Expected true, Got true.
+Testcase 2: s="plane", t="apple" -> Expected false, Got false.
