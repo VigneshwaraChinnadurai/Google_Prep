@@ -1,0 +1,24 @@
+Date: 2026-12-11
+Question ID: 3983
+Title: Subsequence After One Replacement
+Difficulty: Medium
+Tags: Two Pointers, String
+URL: https://leetcode.com/problems/subsequence-after-one-replacement/
+
+Question:
+You are given two strings s and t consisting of lowercase English letters. You may choose at most one index in s and replace the character at that index with any lowercase English letter. Return true if it is possible to make s a subsequence of t ; otherwise, return false . Example 1: Input: s = &quot;cat&quot;, t = &quot;chat&quot; Output: true Explanation: Replace s[1] from &#39;a&#39; to &#39;h&#39; . The resulting string is &quot;cht&quot; . &quot;cht&quot; is a subsequence of &quot;chat&quot; because we can match &#39;c&#39; , &#39;h&#39; , and &#39;t&#39; in order. Example 2: Input: s = &quot;plane&quot;, t = &quot;apple&quot; Output: false Explanation: The characters &#39;p&#39; , &#39;l&#39; , and &#39;e&#39; can be matched in t , but the remaining characters cannot be matched while preserving the required order. Even after replacing any one character in s , it is impossible to make s a subsequence of t . Constraints: 1 &lt;= s.length, t.length &lt;= 10 5 s and t consist only of lowercase English letters.
+
+Starter Code (Python3):
+class Solution:
+    def canMakeSubsequence(self, s: str, t: str) -> bool:
+        
+
+Testcases:
+"cat"
+"chat"
+"plane"
+"apple"
+
+Expected Output / Validation:
+Testcase 1: s="cat", t="chat" -> Expected true, Got true.
+Testcase 2: s="plane", t="apple" -> Expected false, Got false.
