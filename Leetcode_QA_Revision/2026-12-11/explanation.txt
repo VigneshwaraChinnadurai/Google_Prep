@@ -3,7 +3,7 @@ Title: Subsequence After One Replacement
 URL: https://leetcode.com/problems/subsequence-after-one-replacement/
 
 LLM Explanation:
-We precompute prefix[i] = max chars of s[0:i] matchable greedily in t, and suffix[i] = max chars of s[i:n] matchable greedily from the end of t. If s is already a subsequence, return true. Otherwise, for each position i, if prefix[i] + suffix[i+1] >= n-1, then replacing s[i] leaves the other n-1 chars matchable; we just need one spare character in t between the left and right matched regions, checked via prefix[i] + suffix[i+1] < m. Complexity: O(n + m) time, O(n) space. Edge cases: s longer than t (false), already a subsequence (true), n=1 (always true if m>=1).
+We use greedy prefix and suffix matching. prefix[i] is the maximum number of characters of s[0:i] that can be matched as a subsequence in t using a left-to-right greedy scan. suffix[i] is the maximum number of characters of s[i:n] that can be matched as a subsequence in t using a right-to-left greedy scan. If s already fits (prefix[n] == n), return true. Otherwise, try replacing one character at position i: the left part s[0:i] needs prefix[i] matches, the right part s[i+1:n] needs suffix[i+1] matches. These must together cover n-1 characters, and there must remain at least one unused character in t between the two matched regions to serve as the replacement. That is checked by left_matched + right_matched < m. Time complexity: O(n + m). Space complexity: O(n). Edge cases: s longer than t (false immediately), s already a subsequence (true), single-character s (true when m >= 1).
 
 LLM Testcase Validation:
 Testcase 1: s="cat", t="chat" -> Expected true, Got true.
