@@ -1,0 +1,25 @@
+Date: 2026-12-12
+Title: Maximum Product of Three Elements After One Replacement
+URL: https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/
+
+LLM Explanation:
+Key insight: After replacing exactly one element with any value in [-10^5, 10^5], the final product consists of the replaced value times two original elements at distinct indices. For any two kept elements with product p:
+- If p > 0, best replacement is 10^5, giving p * 10^5 = |p| * 10^5.
+- If p < 0, best replacement is -10^5, giving p * (-10^5) = |p| * 10^5.
+- If p = 0, product is 0.
+
+Thus the answer is 10^5 times the maximum absolute product of any two distinct elements (or 0 if that max is 0). Since n >= 3, we can always replace a third index, so any pair of kept elements is valid.
+
+To find the maximum absolute product of two distinct elements, sort by absolute value descending and multiply the absolute values of the first two elements.
+
+Time complexity: O(n log n) due to sorting. Space complexity: O(n) for the sorted copy (or O(1) extra if sorting in place is allowed, but we avoid mutating input).
+
+LLM Testcase Validation:
+Testcase 1: nums = [-5,7,0]
+Sorted by abs desc: [7, -5, 0]. a=7, b=-5. prod=35. 35*100000=3500000. ✓
+
+Testcase 2: nums = [-4,-2,-1,-3]
+Sorted by abs desc: [-4, -3, -2, -1]. a=-4, b=-3. prod=12. 12*100000=1200000. ✓
+
+Testcase 3: nums = [0,10,0]
+Sorted by abs desc: [10, 0, 0]. a=10, b=0. prod=0. Return 0. ✓
