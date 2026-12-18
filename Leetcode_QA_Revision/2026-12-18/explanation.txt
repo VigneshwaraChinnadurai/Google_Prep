@@ -16,9 +16,8 @@ y = prefix_nums[j] * (k + x) + dp[j] = (prefix_nums[j]) * x + (dp[j] + k * prefi
 Since prefix_nums[j] is strictly increasing (nums[i] >= 1), the slopes are increasing, and x = prefix_cost[i] is also increasing. This allows a monotonic Convex Hull Trick (deque-based Li Chao alternative) with O(n) amortized time.
 
 Edge cases:
-
-· n = 1: only one subarray, answer = (nums[0] + k) * cost[0]; handled correctly.
-· Strictly increasing slopes and queries, ensuring the pointer-based hull works without binary search.
+- n = 1: only one subarray, answer = (nums[0] + k) * cost[0]; handled correctly.
+- Strictly increasing slopes and queries, ensuring the pointer-based hull works without binary search.
 
 Complexity: Time O(n), Space O(n) for prefix arrays and hull.
 
