@@ -1,0 +1,34 @@
+Date: 2026-12-18
+Title: Minimum Cost to Divide Array Into Subarrays
+URL: https://leetcode.com/problems/minimum-cost-to-divide-array-into-subarrays/
+
+LLM Explanation:
+The recurrence is:
+dp[i] = min over 0 <= j < i of dp[j] + (prefix_nums[i] + k * (j_order)) * (prefix_cost[i] - prefix_cost[j]) where j_order is the subarray count so far.
+
+Rewriting the term: For a cut at position j, the subarray cost contribution is (prefix_nums[i] + k * t) * (prefix_cost[i] - prefix_cost[j]) where t is the number of the subarray. Using the transformation where t equals the index count of prior subarrays, the recurrence becomes:
+
+dp[i] = min_j [ dp[j] + prefix_nums[j] * (k + prefix_cost[i]) ] - prefix_nums[i] * (k + prefix_cost[i])
+
+Let x = prefix_cost[i]. Each candidate j defines a line:
+y = prefix_nums[j] * (k + x) + dp[j] = (prefix_nums[j]) * x + (dp[j] + k * prefix_nums[j])
+
+Since prefix_nums[j] is strictly increasing (nums[i] >= 1), the slopes are increasing, and x = prefix_cost[i] is also increasing. This allows a monotonic Convex Hull Trick (deque-based Li Chao alternative) with O(n) amortized time.
+
+Edge cases:
+
+· n = 1: only one subarray, answer = (nums[0] + k) * cost[0]; handled correctly.
+· Strictly increasing slopes and queries, ensuring the pointer-based hull works without binary search.
+
+Complexity: Time O(n), Space O(n) for prefix arrays and hull.
+
+LLM Testcase Validation:
+Testcase 1:
+nums = [3,1,4], cost = [4,6,6], k = 1
+Expected: 110
+Result: 110 (PASS)
+
+Testcase 2:
+nums = [4,8,5,1,14,2,2,12,1], cost = [7,2,8,4,2,2,1,1,2], k = 7
+Expected: 985
+Result: 985 (PASS)
