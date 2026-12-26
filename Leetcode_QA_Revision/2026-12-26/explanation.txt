@@ -1,0 +1,10 @@
+Date: 2026-12-26
+Title: Toggle Light Bulbs
+URL: https://leetcode.com/problems/toggle-light-bulbs/
+
+LLM Explanation:
+Use a set to track bulbs currently on. For each bulb id, toggle membership: add if absent, remove if present. At the end, return the set's elements sorted ascending. Time O(n + k log k) where k is number of on bulbs (k <= 100), space O(k). Edge cases: empty result returns [], duplicates cancel out, all ids within 1..100.
+
+LLM Testcase Validation:
+[10,30,20,10] -> [20,30] PASS
+[100,100] -> [] PASS
