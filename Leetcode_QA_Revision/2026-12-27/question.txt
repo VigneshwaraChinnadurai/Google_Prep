@@ -1,0 +1,23 @@
+Date: 2026-12-27
+Question ID: 3894
+Title: Traffic Signal Color
+Difficulty: Easy
+Tags: Math, String, Simulation
+URL: https://leetcode.com/problems/traffic-signal-color/
+
+Question:
+You are given an integer timer representing the remaining time (in seconds) on a traffic signal. The signal follows these rules: If timer == 0 , the signal is &quot;Green&quot; If timer == 30 , the signal is &quot;Orange&quot; If 30 &lt; timer &lt;= 90 , the signal is &quot;Red&quot; Return the current state of the signal. If none of the above conditions are met, return &quot;Invalid&quot; . Example 1: Input: timer = 60 Output: &quot;Red&quot; Explanation: Since timer = 60 , and 30 &lt; timer &lt;= 90 , the answer is &quot;Red&quot; . Example 2: Input: timer = 5 Output: &quot;Invalid&quot; Explanation: Since timer = 5 , it does not satisfy any of the given conditions, the answer is &quot;Invalid&quot; . Constraints: 0 &lt;= timer &lt;= 1000
+
+Starter Code (Python3):
+class Solution:
+    def trafficSignal(self, timer: int) -> str:
+        
+
+Testcases:
+60
+5
+
+Expected Output / Validation:
+timer=60 -> 30 < 60 <= 90 -> "Red" (expected "Red") PASS
+timer=5 -> no condition matches -> "Invalid" (expected "Invalid") PASS
+Edge cases: timer=0 -> "Green"; timer=30 -> "Orange"; timer=31 -> "Red"; timer=90 -> "Red"; timer=91 -> "Invalid"; timer=1000 -> "Invalid". All consistent with rules.
