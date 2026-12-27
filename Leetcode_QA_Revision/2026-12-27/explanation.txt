@@ -1,0 +1,11 @@
+Date: 2026-12-27
+Title: Traffic Signal Color
+URL: https://leetcode.com/problems/traffic-signal-color/
+
+LLM Explanation:
+Direct conditional check in the given priority order. O(1) time and O(1) space. Edge cases: timer=0 gives Green, timer=30 gives Orange, 31..90 gives Red, and any other value (1..29, 91..1000) gives Invalid.
+
+LLM Testcase Validation:
+timer=60 -> 30 < 60 <= 90 -> "Red" (expected "Red") PASS
+timer=5 -> no condition matches -> "Invalid" (expected "Invalid") PASS
+Edge cases: timer=0 -> "Green"; timer=30 -> "Orange"; timer=31 -> "Red"; timer=90 -> "Red"; timer=91 -> "Invalid"; timer=1000 -> "Invalid". All consistent with rules.
