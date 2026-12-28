@@ -1,0 +1,23 @@
+Date: 2026-12-28
+Title: Minimum Lights to Illuminate a Road
+URL: https://leetcode.com/problems/minimum-lights-to-illuminate-a-road/
+
+LLM Explanation:
+Approach:
+
+1. Use a difference array to compute illumination from existing working bulbs in O(n).
+2. Greedily scan left to right. When an uncovered position i is found, the optimal placement is at i+1 (or n-1 if out of bounds), covering [i, i+2] maximally to the right. Mark those positions covered and advance past the rightmost covered index.
+3. Count placements.
+
+Complexity: O(n) time, O(n) space.
+
+Edge cases: n=1 with lights=[0] → place at pos 0, covers [0], returns 1. All positions already covered → returns 0. Bulbs at boundaries clamp ranges via max/min.
+
+LLM Testcase Validation:
+Testcase 1: lights = [0,0,0,0]
+
+· No working bulbs. Greedy: i=0 uncovered → place at pos=1, covers [0,1,2]. i=3 uncovered → place at pos=3, covers [2,3]. count=2. ✓ Output: 2
+
+Testcase 2: lights = [0,0,0,2,0]
+
+· Working bulb at index 3 with v=2 covers [1,2,3,4]. covered = [F,T,T,T,T]. i=0 uncovered → place at pos=1, covers [0,1,2]. count=1. ✓ Output: 1
