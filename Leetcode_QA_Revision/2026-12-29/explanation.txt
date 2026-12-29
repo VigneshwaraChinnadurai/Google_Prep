@@ -1,0 +1,36 @@
+Date: 2026-12-29
+Title: Maximum Profit from Valid Topological Order in DAG
+URL: https://leetcode.com/problems/maximum-profit-from-valid-topological-order-in-dag/
+
+LLM Explanation:
+Approach: Bitmask DP over subsets of processed nodes.
+· prereq[v] is a bitmask of all direct predecessors of v.
+· dp[mask] = maximum profit achievable by processing exactly the nodes in mask in some valid topological order.
+· For each mask, next position is popcount(mask)+1. For each unprocessed node v whose prerequisites are all in mask (prereq[v] & mask == prereq[v]), transition to dp[mask | (1<<v)] with added profit score[v]*position.
+· Answer is dp[(1<<n)-1].
+
+Optimality: Every valid topological order corresponds to a path through the subset lattice; DP explores all valid orders and keeps the maximum, so it is exact.
+
+Complexity: Time O(n * 2^n) (each of 2^n masks checks up to n candidates), Space O(2^n). For n <= 22 this fits (~92M transitions worst case, feasible with bit tricks).
+
+Edge cases:
+
+· n=1: only one order, returns score[0]*1.
+· Nodes with no prerequisites can appear at any valid position; DP considers all such placements.
+· Disconnected DAG components: handled naturally since each node's availability depends only on its own prereq mask.
+· Large profits up to ~22221e5 = 4.84e7 fit in Python int; NEG sentinel (-10^18) safely marks unreachable states.
+
+LLM Testcase Validation:
+Testcase 1: n=2, edges=[[0,1]], score=[2,3]
+
+· prereq = [0, 1] (node 1 requires node 0)
+· dp[0]=0, pos=1: only node 0 available -> dp[1]=2*1=2
+· mask=1, pos=2: node 1 available -> dp[3]=2+3*2=8
+· Output: 8. Matches expected.
+
+Testcase 2: n=3, edges=[[0,1],[0,2]], score=[1,6,3]
+
+· prereq = [0, 1, 1]
+· Order [0,2,1]: 11 + 32 + 6*3 = 1+6+18 = 25
+· Order [0,1,2]: 11 + 62 + 3*3 = 1+12+9 = 22
+· DP picks max 25. Matches expected.
