@@ -1,0 +1,11 @@
+Date: 2026-12-30
+Title: Kth Distinct String in an Array
+URL: https://leetcode.com/problems/kth-distinct-string-in-an-array/
+
+LLM Explanation:
+Count the frequency of each string using a hash map, then iterate over the array in original order, decrementing k each time a string with frequency 1 is encountered. Return the string when k reaches 0, otherwise return an empty string. Time complexity O(n), space complexity O(n). Edge cases: k larger than the number of distinct strings returns "", and repeated strings are skipped since they are not distinct.
+
+LLM Testcase Validation:
+Testcase 1: arr=["d","b","c","b","c","a"], k=2 -> freq: d:1,b:2,c:2,a:1; distinct in order: d, a; k=2 -> "a". Output "a". PASS
+Testcase 2: arr=["aaa","aa","a"], k=1 -> freq all 1; first distinct "aaa"; k=1 -> "aaa". Output "aaa". PASS
+Testcase 3: arr=["a","b","a"], k=3 -> freq: a:2,b:1; distinct in order: b (only 1); k=3 -> fewer than 3 -> "". Output "". PASS
