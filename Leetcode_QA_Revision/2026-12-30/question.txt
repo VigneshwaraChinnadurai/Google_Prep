@@ -1,0 +1,27 @@
+Date: 2026-12-30
+Question ID: 2053
+Title: Kth Distinct String in an Array
+Difficulty: Easy
+Tags: Array, Hash Table, String, Counting
+URL: https://leetcode.com/problems/kth-distinct-string-in-an-array/
+
+Question:
+A distinct string is a string that is present only once in an array. Given an array of strings arr , and an integer k , return the k th distinct string present in arr . If there are fewer than k distinct strings, return an empty string &quot;&quot; . Note that the strings are considered in the order in which they appear in the array. Example 1: Input: arr = [&quot;d&quot;,&quot;b&quot;,&quot;c&quot;,&quot;b&quot;,&quot;c&quot;,&quot;a&quot;], k = 2 Output: &quot;a&quot; Explanation: The only distinct strings in arr are &quot;d&quot; and &quot;a&quot;. &quot;d&quot; appears 1 st , so it is the 1 st distinct string. &quot;a&quot; appears 2 nd , so it is the 2 nd distinct string. Since k == 2, &quot;a&quot; is returned. Example 2: Input: arr = [&quot;aaa&quot;,&quot;aa&quot;,&quot;a&quot;], k = 1 Output: &quot;aaa&quot; Explanation: All strings in arr are distinct, so the 1 st string &quot;aaa&quot; is returned. Example 3: Input: arr = [&quot;a&quot;,&quot;b&quot;,&quot;a&quot;], k = 3 Output: &quot;&quot; Explanation: The only distinct string is &quot;b&quot;. Since there are fewer than 3 distinct strings, we return an empty string &quot;&quot;. Constraints: 1 &lt;= k &lt;= arr.length &lt;= 1000 1 &lt;= arr[i].length &lt;= 5 arr[i] consists of lowercase English letters.
+
+Starter Code (Python3):
+class Solution:
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        
+
+Testcases:
+["d","b","c","b","c","a"]
+2
+["aaa","aa","a"]
+1
+["a","b","a"]
+3
+
+Expected Output / Validation:
+Testcase 1: arr=["d","b","c","b","c","a"], k=2 -> freq: d:1,b:2,c:2,a:1; distinct in order: d, a; k=2 -> "a". Output "a". PASS
+Testcase 2: arr=["aaa","aa","a"], k=1 -> freq all 1; first distinct "aaa"; k=1 -> "aaa". Output "aaa". PASS
+Testcase 3: arr=["a","b","a"], k=3 -> freq: a:2,b:1; distinct in order: b (only 1); k=3 -> fewer than 3 -> "". Output "". PASS
