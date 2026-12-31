@@ -1,0 +1,17 @@
+Date: 2026-12-31
+Title: Find Center of Star Graph
+URL: https://leetcode.com/problems/find-center-of-star-graph/
+
+LLM Explanation:
+The center of a star graph must appear in every edge, so it must appear in both of the first two edges. Compare the two endpoints of edges[0] against the endpoints of edges[1]: the shared node is the center. This is O(1) time and O(1) space. Edge cases: n >= 3 guarantees at least two edges, so edges[1] always exists; the valid star-graph constraint guarantees exactly one shared endpoint.
+
+LLM Testcase Validation:
+Testcase 1: edges = [[1,2],[2,3],[4,2]]
+
+· First edge: a=1, b=2; second edge: c=2, d=3
+· a=1, c=2, d=3 -> not equal -> return b=2. Expected 2. PASS.
+
+Testcase 2: edges = [[1,2],[5,1],[1,3],[1,4]]
+
+· First edge: a=1, b=2; second edge: c=5, d=1
+· a=1 == d=1 -> return a=1. Expected 1. PASS.
