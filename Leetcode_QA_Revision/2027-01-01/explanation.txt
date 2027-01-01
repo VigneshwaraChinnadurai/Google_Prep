@@ -1,0 +1,9 @@
+Date: 2027-01-01
+Title: First Bad Version
+URL: https://leetcode.com/problems/first-bad-version/
+
+LLM Explanation:
+Uses binary search to find the first bad version. Maintain a search interval [left, right]. At each step, check the midpoint with isBadVersion. If the midpoint is bad, the first bad version is at or before mid, so set right = mid. Otherwise, the first bad version is after mid, so set left = mid + 1. The loop terminates when left == right, which is the first bad version. This minimizes API calls to O(log n). Time complexity: O(log n). Space complexity: O(1). Edge cases: n = 1 returns 1 immediately; bad = 1 (all versions bad) converges to 1; bad = n (only last bad) converges to n.
+
+LLM Testcase Validation:
+Testcase 1: n=5, bad=4 -> firstBadVersion(5) returns 4. Matches expected output 4. Testcase 2: n=1, bad=1 -> firstBadVersion(1) returns 1. Matches expected output 1. Both testcases pass.
